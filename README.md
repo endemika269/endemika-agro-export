@@ -3,7 +3,8 @@
 A responsive, single-page company website for ENDEMIKA SARL, focused on Madagascar agricultural exports, spices and livestock.
 
 ## Files
-- `index.html` — complete responsive website (styles and JavaScript included).
+- `index.html` — Madagascar agricultural products and spices website.
+- `livestock.html` — separate livestock sourcing page, with Tanzania identified as the livestock origin.
 
 ## Before public launch
 1. Confirm the official business email and set `window.ENDEMIKA_CONTACT_EMAIL` in the script near the end of `index.html` (or replace the mailto approach with a form service/backend).
