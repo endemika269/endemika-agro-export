@@ -60,6 +60,7 @@ body{background:var(--paper);letter-spacing:.005em}
 @media(max-width:700px){.wrap{width:min(100% - 34px,560px)}.nav{height:72px}.brand{min-width:0}.brand-name{font-size:20px}.navlinks{top:72px}.language-box{margin-left:auto}.language-box select{max-width:100px;padding:8px}.hero-grid{grid-template-columns:1fr;gap:28px;padding:66px 0 48px}.hero h1{font-size:clamp(48px,13vw,68px)}.hero-art{min-height:370px;padding:24px}.hero-photo-caption strong{font-size:34px}.hero-note{margin-top:34px}.intro,.section,.contact{padding:76px 0}.intro-grid{grid-template-columns:1fr;gap:28px}.intro-aside{font-size:20px}.section-head{margin-bottom:34px}.product-grid{gap:12px}.product-card{min-height:390px;padding:0 14px 18px}.product-photo{width:calc(100% + 28px);height:170px;margin:0 -14px 18px}.product-card h3{font-size:23px}.product-card p{font-size:12px;min-height:90px}.about-grid,.contact-grid{gap:35px}.about-visual{min-height:340px}.markets{padding:70px 0}.markets h2{font-size:40px}.contact{padding:76px 0}}
 @media(max-width:390px){.product-grid{grid-template-columns:1fr}.product-photo{height:210px}.product-card p{min-height:0}}
 
+  html[dir="rtl"] body{direction:rtl}html[dir="rtl"] .hero-grid,html[dir="rtl"] .intro-grid,html[dir="rtl"] .about-grid,html[dir="rtl"] .contact-grid{direction:rtl}html[dir="rtl"] .intro-aside{border-left:0;border-right:1px solid #cbb88f;padding-left:0;padding-right:25px}
   </style>
 </head>
 <body>
@@ -158,7 +159,7 @@ body{background:var(--paper);letter-spacing:.005em}
     <div class="wrap"><div class="footer-top"><div><a class="brand" href="#home"><span class="brand-mark" style="color:#f1e5ce">E</span><span><span class="brand-name">ENDEMIKA</span><span class="brand-sub">SARL · MADAGASCAR</span></span></a><p>Madagascar agricultural products and spices for international markets.</p></div><div class="footer-links"><a href="#products">Products</a><a href="livestock.html">Livestock</a><a href="#about">About</a><a href="#contact">Contact</a></div></div><div class="footer-bottom"><span>© <span id="year"></span> ENDEMIKA SARL. All rights reserved.<br>LOT 0910 G 45, MAHAFALY, VATOFOTSY, ANTSIRABE, MADAGASCAR.</span><span class="notice">Product availability and export arrangements are subject to confirmation, applicable regulations and destination-country requirements.</span></div></div>
   </footer>
   <script>
-    function translateSite(lang){if(!lang)return;if(lang==='en'){window.location.href=window.location.href.split('?')[0];return;}const target='https://translate.google.com/translate?sl=en&tl='+encodeURIComponent(lang)+'&u='+encodeURIComponent(window.location.href);window.location.href=target;}
+    window.__unusedTranslateSite=null;
     const menuButton=document.querySelector('.menu-btn');
     const nav=document.querySelector('.navlinks');
     menuButton.addEventListener('click',()=>{const open=nav.classList.toggle('open');menuButton.setAttribute('aria-expanded',String(open));menuButton.textContent=open?'×':'☰';});
@@ -179,5 +180,51 @@ body{background:var(--paper);letter-spacing:.005em}
       window.location.href='mailto:'+recipient+'?subject='+subject+'&body='+body;
     });
   </script>
-<script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script></body>
+<script>
+/* Translate the page in place: no Google Translate redirect or toolbar. */
+(function(){
+ const supported=['en','fr','es','ar','zh-CN'];
+ const selector=document.getElementById('site-language');
+ const originalLang='en';
+ let originalNodes=[];
+ function collect(){
+   const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+   let node; originalNodes=[];
+   while(node=walker.nextNode()){
+     if(!node.nodeValue.trim()) continue;
+     if(node.parentElement.closest('script,style,noscript,option,select,textarea,input')) continue;
+     originalNodes.push({node,text:node.nodeValue});
+   }
+ }
+ collect();
+ window.translateSite=async function(lang){
+   if(!supported.includes(lang))return;
+   document.documentElement.lang=lang;
+   if(lang==='en'){originalNodes.forEach(x=>x.node.nodeValue=x.text);document.documentElement.dir='ltr';return;}
+   if(selector){selector.disabled=true;selector.setAttribute('aria-busy','true');}
+   document.documentElement.dir=lang==='ar'?'rtl':'ltr';
+   document.body.classList.toggle('translated-rtl',lang==='ar');
+   try{
+     const cacheKey='endemika-inline-translation-v1-'+lang;
+     let cache={};try{cache=JSON.parse(localStorage.getItem(cacheKey)||'{}')}catch(e){}
+     await Promise.all(originalNodes.map(async item=>{
+       const key=item.text;
+       if(cache[key]){item.node.nodeValue=cache[key];return;}
+       const url='https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl='+encodeURIComponent(lang)+'&dt=t&q='+encodeURIComponent(key.trim());
+       const response=await fetch(url);
+       if(!response.ok)throw new Error('Translation service unavailable');
+       const data=await response.json();
+       const translated=(data[0]||[]).map(part=>part[0]||'').join('');
+       if(translated){item.node.nodeValue=item.text.replace(key.trim(),translated);cache[key]=translated;}
+     }));
+     try{localStorage.setItem(cacheKey,JSON.stringify(cache))}catch(e){}
+   }catch(error){
+     originalNodes.forEach(x=>x.node.nodeValue=x.text);
+     if(selector)selector.value='en';
+     document.documentElement.lang='en';document.documentElement.dir='ltr';
+     alert('Automatic translation is temporarily unavailable. Please try again in a moment.');
+   }finally{if(selector){selector.disabled=false;selector.removeAttribute('aria-busy');}}
+ };
+})();
+</script></body>
 </html>
