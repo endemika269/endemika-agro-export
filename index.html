@@ -89,7 +89,7 @@
 
     <section class="contact" id="contact">
       <div class="wrap contact-grid">
-        <div class="contact-copy"><div class="section-kicker">Contact our team</div><h2>Tell us what you are looking for.</h2><p>Send us your product requirements and destination details. We will use them to understand your enquiry and identify the next steps.</p><div class="contact-note">For a faster quotation, include your required quantity, product grade, packaging preference and destination port.</div></div>
+        <div class="contact-copy"><div class="section-kicker">Contact our team</div><h2>Tell us what you are looking for.</h2><p>Send us your product requirements and destination details. We will use them to understand your enquiry and identify the next steps.</p><div class="contact-note">For a faster quotation, include your required quantity, product grade, packaging preference and destination port. You can also email us at endemika.sarl@gmail.com.</div></div>
         <form class="form" id="enquiry-form">
           <div class="field"><label for="name">Full name *</label><input id="name" name="name" autocomplete="name" required placeholder="Your name"></div>
           <div class="field"><label for="company">Company</label><input id="company" name="company" autocomplete="organization" placeholder="Company name"></div>
@@ -99,7 +99,7 @@
           <div class="field"><label for="quantity">Estimated quantity</label><input id="quantity" name="quantity" placeholder="e.g. 5 metric tonnes"></div>
           <div class="field full"><label for="message">Your requirements *</label><textarea id="message" name="message" required placeholder="Tell us about the grade, specifications, packaging, delivery terms or any other requirements."></textarea></div>
           <div class="field full"><button class="btn" type="submit">Prepare enquiry ↗</button></div>
-          <p class="form-status" id="form-status" role="status">The enquiry form will be connected to ENDEMIKA's official business email once the contact details are confirmed.</p>
+          <p class="form-status" id="form-status" role="status">Your enquiry will be prepared as an email to endemika.sarl@gmail.com.</p>
         </form>
       </div>
     </section>
@@ -124,8 +124,8 @@
         '\nProduct: '+data.get('interest')+'\nQuantity: '+(data.get('quantity')||'Not provided')+
         '\n\nRequirements:\n'+data.get('message')
       );
-      const recipient=window.ENDEMIKA_CONTACT_EMAIL||'';
-      if(!recipient){document.getElementById('form-status').textContent='Thank you. The form is ready, but ENDEMIKA’s official business email must be configured before enquiries can be sent. Please contact the company directly once its contact details are published.';return;}
+      const recipient=window.ENDEMIKA_CONTACT_EMAIL||'endemika.sarl@gmail.com';
+      if(!recipient){document.getElementById('form-status').textContent='Thank you. The form is ready, but ENDEMIKA’s official business email must be configured before enquiries can be sent. Please email endemika.sarl@gmail.com.';return;}
       window.location.href='mailto:'+recipient+'?subject='+subject+'&body='+body;
     });
   </script>
