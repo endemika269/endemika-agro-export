@@ -60,7 +60,7 @@ body{background:var(--paper);letter-spacing:.005em}
 @media(max-width:700px){.wrap{width:min(100% - 34px,560px)}.nav{height:72px}.brand{min-width:0}.brand-name{font-size:20px}.navlinks{top:72px}.language-box{margin-left:auto}.language-box select{max-width:100px;padding:8px}.hero-grid{grid-template-columns:1fr;gap:28px;padding:66px 0 48px}.hero h1{font-size:clamp(48px,13vw,68px)}.hero-art{min-height:370px;padding:24px}.hero-photo-caption strong{font-size:34px}.hero-note{margin-top:34px}.intro,.section,.contact{padding:76px 0}.intro-grid{grid-template-columns:1fr;gap:28px}.intro-aside{font-size:20px}.section-head{margin-bottom:34px}.product-grid{gap:12px}.product-card{min-height:390px;padding:0 14px 18px}.product-photo{width:calc(100% + 28px);height:170px;margin:0 -14px 18px}.product-card h3{font-size:23px}.product-card p{font-size:12px;min-height:90px}.about-grid,.contact-grid{gap:35px}.about-visual{min-height:340px}.markets{padding:70px 0}.markets h2{font-size:40px}.contact{padding:76px 0}}
 @media(max-width:390px){.product-grid{grid-template-columns:1fr}.product-photo{height:210px}.product-card p{min-height:0}}
 
-  html[dir="rtl"] body{direction:rtl}html[dir="rtl"] .hero-grid,html[dir="rtl"] .intro-grid,html[dir="rtl"] .about-grid,html[dir="rtl"] .contact-grid{direction:rtl}html[dir="rtl"] .intro-aside{border-left:0;border-right:1px solid #cbb88f;padding-left:0;padding-right:25px}
+  
   </style>
 </head>
 <body>
@@ -181,50 +181,62 @@ body{background:var(--paper);letter-spacing:.005em}
     });
   </script>
 <script>
-/* Translate the page in place: no Google Translate redirect or toolbar. */
+/* In-place translation. Keep the site's layout direction fixed so images and grids never flip. */
 (function(){
  const supported=['en','fr','es','ar','zh-CN'];
  const selector=document.getElementById('site-language');
- const originalLang='en';
- let originalNodes=[];
- function collect(){
-   const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
-   let node; originalNodes=[];
-   while(node=walker.nextNode()){
-     if(!node.nodeValue.trim()) continue;
-     if(node.parentElement.closest('script,style,noscript,option,select,textarea,input')) continue;
-     originalNodes.push({node,text:node.nodeValue});
-   }
+ const originalNodes=[];
+ let activeRequest=0;
+ const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+ let node;
+ while(node=walker.nextNode()){
+   if(!node.nodeValue.trim()) continue;
+   if(node.parentElement.closest('script,style,noscript,option,select,textarea,input')) continue;
+   originalNodes.push({node,text:node.nodeValue});
  }
- collect();
+ document.documentElement.dir='ltr';
  window.translateSite=async function(lang){
    if(!supported.includes(lang))return;
+   const request=++activeRequest;
    document.documentElement.lang=lang;
-   if(lang==='en'){originalNodes.forEach(x=>x.node.nodeValue=x.text);document.documentElement.dir='ltr';return;}
+   document.documentElement.dir='ltr';
    if(selector){selector.disabled=true;selector.setAttribute('aria-busy','true');}
-   document.documentElement.dir=lang==='ar'?'rtl':'ltr';
-   document.body.classList.toggle('translated-rtl',lang==='ar');
+   originalNodes.forEach(item=>item.node.nodeValue=item.text);
+   if(lang==='en'){
+     if(selector){selector.disabled=false;selector.removeAttribute('aria-busy');}
+     return;
+   }
    try{
-     const cacheKey='endemika-inline-translation-v1-'+lang;
+     const cacheKey='endemika-inline-translation-v2-'+lang;
      let cache={};try{cache=JSON.parse(localStorage.getItem(cacheKey)||'{}')}catch(e){}
-     await Promise.all(originalNodes.map(async item=>{
+     const pending=[];
+     for(const item of originalNodes){
        const key=item.text;
-       if(cache[key]){item.node.nodeValue=cache[key];return;}
-       const url='https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl='+encodeURIComponent(lang)+'&dt=t&q='+encodeURIComponent(key.trim());
-       const response=await fetch(url);
-       if(!response.ok)throw new Error('Translation service unavailable');
-       const data=await response.json();
-       const translated=(data[0]||[]).map(part=>part[0]||'').join('');
-       if(translated){item.node.nodeValue=item.text.replace(key.trim(),translated);cache[key]=translated;}
-     }));
+       const trimmed=key.trim();
+       if(!trimmed)continue;
+       if(cache[trimmed]){item.node.nodeValue=key.replace(trimmed,cache[trimmed]);continue;}
+       pending.push((async()=>{
+         const url='https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl='+encodeURIComponent(lang)+'&dt=t&q='+encodeURIComponent(trimmed);
+         const response=await fetch(url);
+         if(!response.ok)throw new Error('Translation service unavailable');
+         const data=await response.json();
+         const translated=(data[0]||[]).map(part=>part[0]||'').join('');
+         if(translated){cache[trimmed]=translated;if(request===activeRequest)item.node.nodeValue=key.replace(trimmed,translated);}
+       })());
+     }
+     await Promise.all(pending);
+     if(request!==activeRequest)return;
      try{localStorage.setItem(cacheKey,JSON.stringify(cache))}catch(e){}
    }catch(error){
-     originalNodes.forEach(x=>x.node.nodeValue=x.text);
-     if(selector)selector.value='en';
-     document.documentElement.lang='en';document.documentElement.dir='ltr';
-     alert('Automatic translation is temporarily unavailable. Please try again in a moment.');
-   }finally{if(selector){selector.disabled=false;selector.removeAttribute('aria-busy');}}
+     if(request===activeRequest){
+       originalNodes.forEach(item=>item.node.nodeValue=item.text);
+       if(selector)selector.value='en';
+       document.documentElement.lang='en';
+       alert('Automatic translation is temporarily unavailable. Please try again.');
+     }
+   }finally{
+     if(request===activeRequest&&selector){selector.disabled=false;selector.removeAttribute('aria-busy');}
+   }
  };
-})();
-</script></body>
+})();</script></body>
 </html>
