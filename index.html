@@ -136,6 +136,7 @@
           <div class="field"><label for="name">Full name *</label><input id="name" name="name" autocomplete="name" required placeholder="Your name"></div>
           <div class="field"><label for="company">Company</label><input id="company" name="company" autocomplete="organization" placeholder="Company name"></div>
           <div class="field"><label for="email">Email address *</label><input id="email" name="email" type="email" autocomplete="email" required placeholder="you@company.com"></div>
+          <div class="field"><label for="whatsapp">WhatsApp number *</label><input id="whatsapp" name="whatsapp" type="tel" autocomplete="tel" inputmode="tel" required placeholder="+ country code and number"></div>
           <div class="field"><label for="country">Destination country *</label><input id="country" name="country" required placeholder="Country"></div>
           <div class="field"><label for="interest">Product of interest *</label><select id="interest" name="interest" required><option value="">Select a product</option><option>Vanilla</option><option>Cacao</option><option>Coffee</option><option>Cloves</option><option>Black pepper</option><option>Lychee</option><option>Other</option></select></div>
           <div class="field"><label for="quantity">Estimated quantity</label><input id="quantity" name="quantity" placeholder="e.g. 5 metric tonnes"></div>
@@ -163,7 +164,7 @@
       const subject=encodeURIComponent('ENDEMIKA export enquiry - '+data.get('interest'));
       const body=encodeURIComponent(
         'Name: '+data.get('name')+'\nCompany: '+(data.get('company')||'Not provided')+
-        '\nEmail: '+data.get('email')+'\nDestination: '+data.get('country')+
+        '\nEmail: '+data.get('email')+'\nWhatsApp: '+data.get('whatsapp')+'\nDestination: '+data.get('country')+
         '\nProduct: '+data.get('interest')+'\nQuantity: '+(data.get('quantity')||'Not provided')+
         '\n\nRequirements:\n'+data.get('message')
       );
