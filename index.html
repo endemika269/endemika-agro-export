@@ -12,7 +12,7 @@
     @media(max-width:900px){.navlinks{gap:13px}.navlinks a{font-size:12px}.nav-cta{padding:11px 13px}.hero-grid{gap:15px}.intro-grid,.about-grid,.contact-grid{gap:42px}.livestock-grid{gap:35px}.product-grid{grid-template-columns:repeat(2,1fr)}}
     @media(max-width:700px){.wrap{width:min(100% - 34px,560px)}.topline .wrap{justify-content:center}.topline span:last-child{display:none}.nav{height:70px}.menu-btn{display:block}.nav-cta{display:none}.navlinks{display:none;position:absolute;top:70px;left:0;right:0;background:var(--paper);padding:20px 24px 25px;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start}.navlinks.open{display:flex}.navlinks a{font-size:14px}.hero-grid{grid-template-columns:1fr;padding:70px 0 48px;gap:20px}.hero h1{font-size:49px}.hero-art{min-height:320px}.orbit{width:300px}.art-center{width:140px;height:140px}.art-center svg{width:85px}.orbit-label{font-size:11px;padding:7px 10px}.intro,.section,.contact{padding:68px 0}.intro-grid,.about-grid,.contact-grid,.livestock-grid{grid-template-columns:1fr;gap:28px}.intro-aside{margin-top:8px}.section-head{display:block}.section-head p{margin-top:12px}.product-grid{grid-template-columns:1fr 1fr;gap:10px}.product-card{padding:18px;min-height:225px}.product-card h3{font-size:21px}.livestock-panel{padding:30px 24px}.about-visual{min-height:300px;grid-row:2}.process-grid{grid-template-columns:1fr 1fr;gap:26px 18px}.markets-grid{display:block}.market-tags{justify-content:flex-start;margin-top:25px}.form{grid-template-columns:1fr}.field.full{grid-column:auto}.footer-top,.footer-bottom{flex-direction:column}.notice{text-align:left}.pillars{gap:8px}.pillar strong{font-size:16px}}
     @media(max-width:390px){.product-grid{grid-template-columns:1fr}.hero h1{font-size:43px}.hero-actions .btn{width:100%}}
-  </style>
+  .language-box{display:flex;align-items:center;gap:8px;margin-left:8px}.language-box label{font-size:11px;color:var(--muted);white-space:nowrap}.goog-te-gadget{font-family:inherit!important;color:transparent!important;font-size:0!important}.goog-te-gadget .goog-te-combo{margin:0!important;border:1px solid #d9ded5;padding:8px 9px;background:#fffefa;color:#173b32;font-size:12px!important;max-width:145px}.goog-logo-link,.goog-te-gadget span{display:none!important}.goog-te-banner-frame.skiptranslate{display:none!important}body{top:0!important}</style>
 </head>
 <body>
   <div class="topline"><div class="wrap"><span>MADAGASCAR · AGRICULTURAL EXPORTS</span><span>CONNECTING ORIGIN WITH GLOBAL MARKETS</span></div></div>
@@ -23,7 +23,7 @@
       <nav class="navlinks" aria-label="Main navigation">
         <a href="index.html#home">Home</a><a href="index.html#products">Products</a><a href="livestock.html">Livestock</a><a href="index.html#about">About us</a><a href="index.html#process">Our approach</a>
       </nav>
-      <a class="nav-cta" href="#contact">Request a quote ↗</a>
+      <div class="language-box"><label>Language</label><div id="google_translate_element"></div></div><a class="nav-cta" href="#contact">Request a quote ↗</a>
     </div>
   </header>
 
@@ -109,6 +109,7 @@
     <div class="wrap"><div class="footer-top"><div><a class="brand" href="#home"><span class="brand-mark" style="color:#f1e5ce">E</span><span><span class="brand-name">ENDEMIKA</span><span class="brand-sub">SARL · MADAGASCAR</span></span></a><p>Madagascar agricultural products and spices for international markets.</p></div><div class="footer-links"><a href="#products">Products</a><a href="livestock.html">Livestock</a><a href="#about">About</a><a href="#contact">Contact</a></div></div><div class="footer-bottom"><span>© <span id="year"></span> ENDEMIKA SARL. All rights reserved.<br>LOT 0910 G 45, MAHAFALY, VATOFOTSY, ANTSIRABE, MADAGASCAR.</span><span class="notice">Product availability and export arrangements are subject to confirmation, applicable regulations and destination-country requirements.</span></div></div>
   </footer>
   <script>
+    function googleTranslateElementInit(){new google.translate.TranslateElement({pageLanguage:'en',includedLanguages:'en,fr,ar,es,zh-CN',autoDisplay:false},'google_translate_element');}
     const menuButton=document.querySelector('.menu-btn');
     const nav=document.querySelector('.navlinks');
     menuButton.addEventListener('click',()=>{const open=nav.classList.toggle('open');menuButton.setAttribute('aria-expanded',String(open));menuButton.textContent=open?'×':'☰';});
@@ -129,5 +130,5 @@
       window.location.href='mailto:'+recipient+'?subject='+subject+'&body='+body;
     });
   </script>
-</body>
+<script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script></body>
 </html>
