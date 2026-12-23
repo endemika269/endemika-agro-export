@@ -12,7 +12,55 @@
     @media(max-width:900px){.navlinks{gap:13px}.navlinks a{font-size:12px}.nav-cta{padding:11px 13px}.hero-grid{gap:15px}.intro-grid,.about-grid,.contact-grid{gap:42px}.livestock-grid{gap:35px}.product-grid{grid-template-columns:repeat(2,1fr)}}
     @media(max-width:700px){.wrap{width:min(100% - 34px,560px)}.topline .wrap{justify-content:center}.topline span:last-child{display:none}.nav{height:70px}.menu-btn{display:block}.nav-cta{display:none}.navlinks{display:none;position:absolute;top:70px;left:0;right:0;background:var(--paper);padding:20px 24px 25px;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start}.navlinks.open{display:flex}.navlinks a{font-size:14px}.hero-grid{grid-template-columns:1fr;padding:70px 0 48px;gap:20px}.hero h1{font-size:49px}.hero-art{min-height:320px}.orbit{width:300px}.art-center{width:140px;height:140px}.art-center svg{width:85px}.orbit-label{font-size:11px;padding:7px 10px}.intro,.section,.contact{padding:68px 0}.intro-grid,.about-grid,.contact-grid,.livestock-grid{grid-template-columns:1fr;gap:28px}.intro-aside{margin-top:8px}.section-head{display:block}.section-head p{margin-top:12px}.product-grid{grid-template-columns:1fr 1fr;gap:10px}.product-card{padding:0 18px 18px;min-height:350px}.product-photo{width:calc(100% + 36px);height:155px;margin:0 -18px 14px}.product-card h3{font-size:21px}.livestock-panel{padding:30px 24px}.about-visual{min-height:300px;grid-row:2}.process-grid{grid-template-columns:1fr 1fr;gap:26px 18px}.markets-grid{display:block}.market-tags{justify-content:flex-start;margin-top:25px}.form{grid-template-columns:1fr}.field.full{grid-column:auto}.footer-top,.footer-bottom{flex-direction:column}.notice{text-align:left}.pillars{gap:8px}.pillar strong{font-size:16px}}
     @media(max-width:390px){.product-grid{grid-template-columns:1fr}.hero h1{font-size:43px}.hero-actions .btn{width:100%}}
-  .language-box{display:flex;align-items:center;gap:8px;margin-left:8px}.language-box label{font-size:11px;color:var(--muted);white-space:nowrap}.language-box select{border:1px solid #d9ded5;border-radius:2px;padding:8px 9px;background:#fffefa;color:#173b32;font-size:12px;max-width:145px;cursor:pointer}</style>
+  .language-box{display:flex;align-items:center;gap:8px;margin-left:8px}.language-box label{font-size:11px;color:var(--muted);white-space:nowrap}.language-box select{border:1px solid #d9ded5;border-radius:2px;padding:8px 9px;background:#fffefa;color:#173b32;font-size:12px;max-width:145px;cursor:pointer}
+/* ENDEMIKA premium editorial redesign */
+:root{--forest:#102f27;--forest2:#1d493b;--leaf:#71866b;--gold:#c9a66b;--cream:#f3f0e7;--paper:#fbfaf6;--ink:#1d2923;--muted:#68736d;--line:#deded3;--serif:"Iowan Old Style",Georgia,"Times New Roman",serif;--sans:Inter,"Avenir Next",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+body{background:var(--paper);letter-spacing:.005em}
+.wrap{width:min(1280px,calc(100% - 80px))}
+.topline{font-size:10px;letter-spacing:.16em}.topline .wrap{padding:11px 0}
+.header{background:rgba(251,250,246,.97);border-bottom:1px solid rgba(16,47,39,.12)}
+.nav{height:88px;gap:22px}.brand{min-width:235px}.brand-mark{width:46px;height:46px}.brand-name{font-size:24px;letter-spacing:.17em}.navlinks{gap:30px;font-size:12px;letter-spacing:.04em}.nav-cta,.btn{padding:15px 23px;font-size:10px;letter-spacing:.14em}
+.language-box{gap:10px}.language-box label{font-size:10px;letter-spacing:.12em;text-transform:uppercase}.language-box select{border:1px solid #d7d5c9;background:transparent;padding:10px 12px;font-size:11px}
+.hero{background:var(--forest);background-image:radial-gradient(ellipse at 10% 0%,rgba(255,255,255,.055),transparent 40%)}
+.hero:before{width:800px;height:800px;right:-260px;top:-350px;border-color:rgba(219,190,137,.16);box-shadow:0 0 0 70px rgba(219,190,137,.025),0 0 0 140px rgba(219,190,137,.018)}
+.hero-grid{grid-template-columns:.94fr 1.06fr;min-height:690px;gap:72px;padding-top:76px;padding-bottom:76px}
+.eyebrow{font-size:10px;letter-spacing:.24em;color:#d8b77c}
+.hero h1{font-size:clamp(54px,6.3vw,88px);line-height:.99;letter-spacing:-.055em;margin:27px 0 27px;max-width:650px}
+.hero h1 em{color:#d9bd8c}
+.hero-copy{font-size:16px;line-height:1.85;color:#d4ded7;max-width:500px}
+.hero-actions{margin-top:38px;gap:14px}.btn-gold{background:#d2b27a;border-color:#d2b27a;color:#172d25}.btn-outline{border-color:rgba(255,255,255,.32)}
+.hero-note{margin-top:52px;padding-top:19px;border-top:1px solid rgba(255,255,255,.17);font-size:9px;letter-spacing:.2em}
+.hero-art{min-height:540px;height:100%;border-radius:2px;background-image:linear-gradient(180deg,rgba(10,32,24,.02) 35%,rgba(10,32,24,.68) 100%),url("https://images.pexels.com/photos/1005417/pexels-photo-1005417.jpeg?auto=compress&cs=tinysrgb&w=1800");background-position:center;background-size:cover;box-shadow:0 35px 90px rgba(0,0,0,.24);align-items:end;justify-items:start;padding:36px}
+.hero-photo-caption{display:flex;flex-direction:column;gap:7px;color:#fff;position:relative;z-index:2}
+.hero-photo-caption span{font-size:9px;letter-spacing:.23em;color:#e2c48e}
+.hero-photo-caption strong{font:42px/1.05 var(--serif);font-weight:400;letter-spacing:-.02em}
+.hero-photo-caption small{font-size:11px;color:rgba(255,255,255,.82);letter-spacing:.06em}
+.hero-photo-index{position:absolute;right:28px;top:28px;color:#fff;font-size:10px;letter-spacing:.15em;display:flex;align-items:center;gap:10px}
+.hero-photo-index i{display:block;width:48px;height:1px;background:#d6b77e}
+.intro{padding:120px 0 112px;background:#f2f0e8}
+.intro-grid{grid-template-columns:.8fr 1.2fr;gap:110px}.section-kicker{font-size:9px;letter-spacing:.24em;color:#a17c45}
+.intro h2,.section-head h2,.about-copy h2,.contact-copy h2{font-size:clamp(40px,4.4vw,58px);line-height:1.04;letter-spacing:-.045em}
+.intro p,.about-copy p{font-size:15px;line-height:1.9}
+.intro-aside{font-size:23px;line-height:1.45;border-left:1px solid #cbb88f}
+.section{padding:118px 0}.section-head{margin-bottom:54px}.section-head p{font-size:13px;line-height:1.8}
+.products{background:#fbfaf6}.product-grid{gap:22px}
+.product-card{background:#fff;border:1px solid #e7e4da;min-height:470px;padding:0 24px 26px;box-shadow:0 8px 24px rgba(28,44,35,.025);transition:transform .35s,box-shadow .35s,border-color .35s}
+.product-photo{width:calc(100% + 48px);height:255px;margin:0 -24px 24px;object-fit:cover;object-position:center}
+.product-card h3{font-size:30px;letter-spacing:-.025em;margin-bottom:9px}.product-card p{font-size:13px;line-height:1.75;min-height:68px}
+.card-link{display:inline-block;margin-top:auto;padding-top:22px;font-size:9px;letter-spacing:.17em;color:#967344}
+.product-card:hover{transform:translateY(-7px);box-shadow:0 22px 50px rgba(28,44,35,.10);border-color:#cbb88f}
+.about{background:#f0eee5}.about-grid{gap:100px}.about-visual{min-height:480px;background:linear-gradient(145deg,#e6e3d8,#d7ddcf)}.island{transform:scale(1.15)}.about-stamp{font-size:10px;letter-spacing:.16em}
+.pillars{gap:20px}.pillar strong{font-size:20px}.pillar small{font-size:10px;letter-spacing:.03em}
+.process{background:#fbfaf6}.process-grid{gap:28px}.process-step{border-top:1px solid #cbb88f;padding-top:22px}.step-no{font-size:10px;letter-spacing:.15em}.process-step h3{font-size:23px}.process-step p{font-size:12px;line-height:1.8}
+.markets{padding:90px 0;background:#102f27}.markets h2{font-size:52px;letter-spacing:-.04em}.market-tags span{font-size:10px;letter-spacing:.08em}
+.contact{padding:120px 0;background:#f1efe7}.contact-grid{gap:100px}.contact-note{background:#e8e5da;border-left-color:#b58e55;line-height:1.7}
+.field label{font-size:9px;letter-spacing:.15em}.field input,.field select,.field textarea{border-color:#d8d7ce;background:#fffefa;padding:15px}.field input:focus,.field select:focus,.field textarea:focus{border-color:#9a835a;box-shadow:0 0 0 3px rgba(201,166,107,.12)}
+.footer{background:#0b261f;padding:58px 0 28px}.footer-top{padding-bottom:42px}.footer-links{font-size:11px;letter-spacing:.08em}
+@media(max-width:1000px){.wrap{width:min(100% - 48px,850px)}.navlinks{gap:14px}.navlinks a{font-size:11px}.hero-grid{gap:34px;min-height:600px}.hero-art{min-height:450px}.language-box label{display:none}}
+@media(max-width:700px){.wrap{width:min(100% - 34px,560px)}.nav{height:72px}.brand{min-width:0}.brand-name{font-size:20px}.navlinks{top:72px}.language-box{margin-left:auto}.language-box select{max-width:100px;padding:8px}.hero-grid{grid-template-columns:1fr;gap:28px;padding:66px 0 48px}.hero h1{font-size:clamp(48px,13vw,68px)}.hero-art{min-height:370px;padding:24px}.hero-photo-caption strong{font-size:34px}.hero-note{margin-top:34px}.intro,.section,.contact{padding:76px 0}.intro-grid{grid-template-columns:1fr;gap:28px}.intro-aside{font-size:20px}.section-head{margin-bottom:34px}.product-grid{gap:12px}.product-card{min-height:390px;padding:0 14px 18px}.product-photo{width:calc(100% + 28px);height:170px;margin:0 -14px 18px}.product-card h3{font-size:23px}.product-card p{font-size:12px;min-height:90px}.about-grid,.contact-grid{gap:35px}.about-visual{min-height:340px}.markets{padding:70px 0}.markets h2{font-size:40px}.contact{padding:76px 0}}
+@media(max-width:390px){.product-grid{grid-template-columns:1fr}.product-photo{height:210px}.product-card p{min-height:0}}
+
+  </style>
 </head>
 <body>
   <div class="topline"><div class="wrap"><span>MADAGASCAR · AGRICULTURAL EXPORTS</span><span>CONNECTING ORIGIN WITH GLOBAL MARKETS</span></div></div>
@@ -37,8 +85,9 @@
           <div class="hero-actions"><a class="btn btn-gold" href="#products">Explore our products</a><a class="btn btn-outline" href="#contact">Talk to our team</a></div>
           <div class="hero-note">Agricultural products · Spices · Cacao · Coffee</div>
         </div>
-        <div class="hero-art" aria-label="Abstract botanical illustration">
-          <div class="orbit"><div class="art-center"><svg viewBox="0 0 120 120" fill="none" aria-hidden="true"><path d="M60 98V24M60 58C39 58 24 43 24 25C44 24 60 37 60 58ZM60 73C80 72 96 57 96 39C76 39 60 52 60 73Z" stroke="#F2E8D4" stroke-width="2.2" stroke-linecap="round"/><path d="M60 86C45 86 36 76 36 64C50 64 60 73 60 86Z" stroke="#D8C49D" stroke-width="2"/></svg></div><span class="orbit-label label-one">Natural origins</span><span class="orbit-label label-two">Careful sourcing</span><span class="orbit-label label-three">Madagascar</span></div>
+        <div class="hero-art" role="img" aria-label="Tropical landscape representing Madagascar">
+          <div class="hero-photo-caption"><span>THE ISLAND OF ORIGIN</span><strong>Madagascar</strong><small>Selected agricultural products · Global markets</small></div>
+          <div class="hero-photo-index">01 <i></i> 06</div>
         </div>
       </div>
     </section>
