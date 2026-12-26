@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://endemika269.github.io/endemika-agro-export/sitemap.xml
