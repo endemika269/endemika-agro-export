@@ -191,66 +191,6 @@
       window.location.href='mailto:'+recipient+'?subject='+subject+'&body='+body;
     });
   </script>
-<script>
-/* In-place multilingual translation with bounded requests and cached results. */
-(function(){
- const supported=['en','fr','es','ar','zh-CN'];
- const selector=document.getElementById('site-language');
- const nodes=[];
- let activeRequest=0;
- const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
- let node;
- while((node=walker.nextNode())){
-   if(!node.nodeValue.trim()) continue;
-   if(node.parentElement.closest('script,style,noscript,option,select,textarea,input,iframe')) continue;
-   nodes.push({node,text:node.nodeValue});
- }
- document.documentElement.dir='ltr';
- window.translateSite=async function(lang){
-   if(!supported.includes(lang))return;
-   const request=++activeRequest;
-   document.documentElement.lang=lang;
-   document.documentElement.dir='ltr';
-   if(selector){selector.disabled=true;selector.setAttribute('aria-busy','true');}
-   nodes.forEach(item=>item.node.nodeValue=item.text);
-   if(lang==='en'){
-     if(selector){selector.disabled=false;selector.removeAttribute('aria-busy');}
-     return;
-   }
-   const cacheKey='endemika-inline-translation-v3-'+lang;
-   let cache={};try{cache=JSON.parse(localStorage.getItem(cacheKey)||'{}')}catch(e){}
-   const unique=[...new Set(nodes.map(x=>x.text.trim()).filter(Boolean))];
-   const missing=unique.filter(x=>!cache[x]);
-   let cursor=0;
-   async function worker(){
-     while(cursor<missing.length){
-       const index=cursor++;
-       const source=missing[index];
-       try{
-         const url='https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl='+encodeURIComponent(lang)+'&dt=t&q='+encodeURIComponent(source);
-         const response=await fetch(url);
-         if(!response.ok)continue;
-         const data=await response.json();
-         const translated=(data[0]||[]).map(part=>part[0]||'').join('');
-         if(translated)cache[source]=translated;
-       }catch(e){}
-     }
-   }
-   try{
-     await Promise.all(Array.from({length:Math.min(4,missing.length)},()=>worker()));
-     if(request!==activeRequest)return;
-     nodes.forEach(item=>{
-       const source=item.text.trim();
-       if(cache[source])item.node.nodeValue=item.text.replace(source,cache[source]);
-     });
-     try{localStorage.setItem(cacheKey,JSON.stringify(cache))}catch(e){}
-     if(missing.some(x=>!cache[x])) {
-       const status=document.getElementById('form-status');
-       if(status) status.textContent='Some text could not be translated. Please try again or choose English.';
-     }
-   }finally{
-     if(request===activeRequest&&selector){selector.disabled=false;selector.removeAttribute('aria-busy');}
-   }
- };
-})();</script></body>
+<script src="translations.js"></script>
+</body>
 </html>
