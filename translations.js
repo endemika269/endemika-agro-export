@@ -71,7 +71,7 @@
    let s=document.getElementById('site-language');
    if(!s){const box=document.createElement('div');box.className='language-box';box.style.cssText='position:fixed;z-index:9999;top:12px;right:12px;padding:7px 10px;background:#fff;border:1px solid #ddd;border-radius:8px;box-shadow:0 2px 12px #0002;font:14px sans-serif';const label=document.createElement('label');label.htmlFor='site-language';label.textContent='Language ';s=document.createElement('select');s.id='site-language';s.setAttribute('aria-label','Choose website language');box.append(label,s);document.body.append(box);}
    for(const lang of languages){if(![...s.options].some(o=>o.value===lang)){const o=document.createElement('option');o.value=lang;o.textContent=labels[lang];s.append(o);}}
-   s.addEventListener('change',()=>window.translateSite(s.value));return s;
+   s.onchange=()=>window.translateSite(s.value);return s;
  }
  const selectorEl=addSelector();
  const textNodes=[];const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;
