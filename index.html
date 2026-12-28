@@ -42,6 +42,25 @@
 .map-location-label text{fill:#433324!important;font:700 8px var(--sans)!important;letter-spacing:.06em}
 .map-north{fill:#71563a!important;font:700 12px var(--sans)!important}.map-north-arrow{fill:none!important;stroke:#71563a!important;stroke-width:2!important}
 @media(max-width:760px){.madagascar-map-panel{min-height:440px!important}.madagascar-map{height:340px!important;max-width:68%!important}.map-heading{top:18px;left:18px}.map-footer{left:18px;right:18px;bottom:13px}.ocean-west{left:8px}.ocean-east{right:8px}}
+
+/* Visual refinement pass — preserve the approved site background palette */
+:root{--shadow-soft:0 14px 38px rgba(78,52,34,.08)}
+.header{background:rgba(255,250,245,.985);box-shadow:0 5px 22px rgba(65,45,30,.045)}
+.brand{gap:13px}.brand-mark{box-shadow:inset 0 0 0 4px rgba(166,106,54,.06);transition:transform .25s,background .25s}.brand:hover .brand-mark{transform:rotate(-8deg);background:#f4eadc}
+.navlinks a{position:relative;padding:9px 0;transition:color .2s}.navlinks a:after{content:"";position:absolute;left:0;right:100%;bottom:2px;height:1px;background:var(--orange);transition:right .22s}.navlinks a:hover:after{right:0}
+.nav-cta{border-radius:2px;box-shadow:0 5px 14px rgba(115,70,34,.12)}.partner-cta{box-shadow:none;border-color:rgba(166,106,54,.38)}.language-box select{border-radius:2px;cursor:pointer}
+.hero:before{border-color:rgba(166,106,54,.16);box-shadow:0 0 0 55px rgba(166,106,54,.035),0 0 0 110px rgba(166,106,54,.022)}
+.hero-grid{padding-top:78px;padding-bottom:78px}.hero h1{letter-spacing:-.052em}.hero-copy{font-size:15.5px}.hero-note{letter-spacing:.19em}
+.hero-art{filter:drop-shadow(0 15px 28px rgba(77,49,29,.07))}.collage-main,.collage-top,.collage-bottom{transition:transform .35s,box-shadow .35s}.collage-main:hover,.collage-top:hover,.collage-bottom:hover{box-shadow:0 25px 55px rgba(84,46,29,.2)}
+.intro{position:relative}.intro-grid{align-items:start}.intro-aside{max-width:420px}
+.section-head{margin-bottom:48px}.section-head h2{max-width:620px}.section-head p{max-width:390px}
+.product-grid{gap:22px}.product-card{border-radius:3px;box-shadow:0 5px 18px rgba(89,53,35,.035)}.product-card:hover{box-shadow:0 24px 52px rgba(89,53,35,.14)}.product-card>div{padding-left:24px;padding-right:24px}.product-photo{background:#e8ddcf}.card-link{display:flex;align-items:center;justify-content:space-between}.card-link:after{content:"↗";font-size:14px;transition:transform .2s}.product-card:hover .card-link:after{transform:translate(3px,-2px)}
+.pillar{padding-top:16px}.pillar strong{font-size:21px}.process-step{transition:transform .2s}.process-step:hover{transform:translateY(-4px)}
+.field input,.field select,.field textarea{border-radius:2px;transition:border-color .2s,box-shadow .2s}.form .btn{min-height:48px}
+.footer{border-top:4px solid #a66a36}.footer-links a:hover{color:#e4bd83}
+@media(max-width:1000px){.nav{gap:12px}.navlinks{gap:10px}.brand{min-width:170px}.header-actions{gap:5px}.nav-cta{padding:11px 10px;font-size:8px}.language-box select{padding:8px 7px}}
+@media(max-width:760px){.hero-grid{padding-top:48px;padding-bottom:34px}.section-head{margin-bottom:28px}.product-grid{gap:12px}.product-card{border-radius:2px}.product-card>div{padding-left:14px;padding-right:14px}.card-link{margin-left:14px;margin-right:14px}.language-box{margin-left:auto}.nav{gap:10px}}
+
 </style>
   <link rel="canonical" href="https://endemika269.github.io/endemika-agro-export/">
   <meta property="og:type" content="website">
